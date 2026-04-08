@@ -13,3 +13,5 @@ webserver_config.py
 
 # OS
 .DS_Store
+
+.vscode/
