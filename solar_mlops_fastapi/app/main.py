@@ -1,7 +1,15 @@
+import os
+from dotenv import load_dotenv
+import pandas as pd
 from fastapi import FastAPI, HTTPException
 from .schemas import SolarInput, SolarPrediction
 from .predictor import model_handler
 from contextlib import asynccontextmanager
+
+# Load environment variables from .env file
+load_dotenv()
+
+CSV_PATH = os.getenv("CSV_FILE_PATH_FASTAPI")
 
 # To run this FastAPI application:
 # 1. Ensure dependencies are installed: pip install fastapi uvicorn python-dotenv joblib
@@ -38,3 +46,11 @@ def get_prediction(payload: SolarInput):
         "predicted_power_kw": prediction_value,
         "model_version": "v1.0.0" # You can retrieve from the file name
     }
+
+@app.get("/stats")
+def get_solar_stats():
+    if not CSV_PATH or not os.path.exists(CSV_PATH):
+        return {"error": f"File not found at path: {CSV_PATH}"}
+    
+    df = pd.read_csv(CSV_PATH)
+    return {"total_rows": len(df)}
