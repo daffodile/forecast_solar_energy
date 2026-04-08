@@ -1,5 +1,15 @@
+# Python
 __pycache__/
-.venv/
 .ipynb_checkpoints/
-.DS_Store
+*.pyc
+venv/
 *.env
+
+# Airflow
+logs/
+airflow.db
+airflow.cfg
+webserver_config.py
+
+# OS
+.DS_Store
